@@ -35,7 +35,7 @@ dependencies = [
 
 [project.optional-dependencies]
 whisper = [
-    "whisper-live>=0.10.0",
+    "whisper-live==0.11.0",
     # faster-whisper imports requests without declaring it
     "requests",
     # PyAV 19 dropped the metadata_errors argument that faster-whisper's decode_audio passes
@@ -51,7 +51,7 @@ whisper = [
     "noisereduce",
 ]
 whisper-cpu = [
-    "whisper-live>=0.10.0",
+    "whisper-live==0.11.0",
     # faster-whisper imports requests without declaring it
     "requests",
     # PyAV 19 dropped the metadata_errors argument that faster-whisper's decode_audio passes

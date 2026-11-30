@@ -103,7 +103,7 @@ If you hit disk quota errors, consider:
 ### Requirements Files
 
 - `requirements/base.txt` — Core dependencies only (fastapi, uvicorn, boto3)
-- `requirements/whisper.txt` — Full ML stack (torch, whisper-live>=0.10.0, etc)
+- `requirements/whisper.txt` — Full ML stack (including torch and `whisper-live==0.11.0`)
 - `requirements/dev.txt` — Development tools (pytest, ruff, etc)
 
 ## Architecture

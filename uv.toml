@@ -2,6 +2,8 @@
 # https://docs.astral.sh/uv/
 #
 exclude-newer = "7 days"
+# Allow release-day updates to the exact WhisperLive version pin.
+exclude-newer-package = { whisper-live = false }
 
 # Install uv: curl -LsSf https://astral.sh/uv/install.sh | sh
 #

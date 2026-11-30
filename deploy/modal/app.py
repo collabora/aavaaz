@@ -55,13 +55,17 @@ image = (
     )
     .apt_install("ffmpeg")
     .pip_install(
-        "faster-whisper>=1.0",
+        # Match WhisperLive's constraints for the faster-whisper runtime.
+        "av<19",
+        "faster-whisper==1.2.0",
         "fastapi[standard]",
+        "numpy>=1.26.4,<2.5",
         "python-multipart",
-        "tokenizers",
+        "requests",
+        "tokenizers>=0.20.3,<0.23",
         "tqdm",
     )
-    .run_commands("pip install --no-deps 'whisper-live>=0.10.0'")
+    .run_commands("pip install --no-deps 'whisper-live==0.11.0'")
     .run_commands(
         f'python -c "from faster_whisper import WhisperModel; '
         f"WhisperModel('{WHISPER_MODEL}', device='cpu')\""

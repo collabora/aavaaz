@@ -4,7 +4,7 @@
 
 -r base.txt
 
-whisper-live>=0.10.0
+whisper-live==0.11.0
 # faster-whisper imports requests without declaring it
 requests
 torch

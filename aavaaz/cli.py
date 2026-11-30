@@ -246,7 +246,7 @@ def main():
                 print(
                     "Error: whisper-live is required for 'aavaaz serve'.\n\n"
                     "Install from PyPI (Python 3.12/3.13 recommended):\n"
-                    "  pip install whisper-live\n\n"
+                    "  pip install 'aavaaz[whisper]'\n\n"
                     "Or install from source (for development / Python 3.14+):\n"
                     "  pip install --no-deps -e /path/to/WhisperLive\n"
                     "  pip install faster-whisper websockets scipy",
