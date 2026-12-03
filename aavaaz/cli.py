@@ -211,6 +211,21 @@ def main():
     )
     serve_parser.add_argument("-v", "--verbose", action="store_true", help="Debug logging")
 
+    meetings_parser = subparsers.add_parser("meetings", help="Start the live meeting notes service")
+    meetings_parser.add_argument("--host", default="127.0.0.1", help="Bind address")
+    meetings_parser.add_argument("--port", type=int, default=8002, help="HTTP/WebSocket port")
+    meetings_parser.add_argument(
+        "--model",
+        default="small",
+        help="Whisper model for the built-in transcription server (default: small)",
+    )
+
+    sign_in_link_parser = subparsers.add_parser(
+        "meetings-sign-in-link", help="Print a one-time sign-in link for a meeting organizer"
+    )
+    sign_in_link_parser.add_argument("organizer", help="Organizer name, owns their meetings")
+    sign_in_link_parser.add_argument("--port", type=int, default=8002, help="Meetings port")
+
     # --- transcribe ---
     transcribe_parser = subparsers.add_parser("transcribe", help="Transcribe an audio file")
     transcribe_parser.add_argument("file", help="Path to audio file")
@@ -295,6 +310,20 @@ def main():
             callback_url=args.callback_url,
         )
         server.run()
+
+    elif args.command == "meetings":
+        try:
+            from aavaaz.meetings.app import run
+        except ModuleNotFoundError as error:
+            if error.name in {"httpx", "websockets", "websockets.asyncio"}:
+                parser.exit(1, "Install aavaaz[sdk] to start the meeting notes service.\n")
+            raise
+        run(args.host, args.port, args.model)
+
+    elif args.command == "meetings-sign-in-link":
+        from aavaaz.meetings.app import print_sign_in_link
+
+        print_sign_in_link(args.organizer, args.port)
 
     elif args.command == "transcribe":
         from aavaaz.transcribe import transcribe_file

@@ -26,6 +26,9 @@ const navItems = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/upload", label: "File Upload", icon: Upload },
   { href: "/dashboard/live", label: "Live Demo", icon: Mic },
+  ...(process.env.NEXT_PUBLIC_MEETINGS_URL
+    ? [{ href: new URL("/sign-in", process.env.NEXT_PUBLIC_MEETINGS_URL).href, label: "Meeting Notes", icon: BookOpen }]
+    : []),
   { href: "/dashboard/playground", label: "API Playground", icon: Code2 },
   { href: "/dashboard/keys", label: "API Keys", icon: Key },
   { href: "/dashboard/vocabulary", label: "Vocabulary", icon: BookOpen },

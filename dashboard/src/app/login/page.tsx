@@ -21,7 +21,12 @@ export default function LoginPage() {
     try {
       const result = await login(email, password);
       if (result.isSignedIn) {
-        router.push("/dashboard");
+        const next = new URLSearchParams(window.location.search).get("next");
+        if (next && /^\/meeting-notes\/?(?:\?|$)/.test(next)) {
+          router.push(next);
+        } else {
+          router.push("/dashboard");
+        }
       } else if (result.nextStep?.signInStep === "CONFIRM_SIGN_UP") {
         router.push(`/confirm?email=${encodeURIComponent(email)}`);
       } else {

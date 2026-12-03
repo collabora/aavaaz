@@ -1,0 +1,15 @@
+:root { font: 15px/1.45 system-ui, sans-serif; color: #edf2f2; background: #141b20; color-scheme: dark; }
+body { margin: 1rem; }
+.popup { width: 19rem; }
+.options { max-width: 35rem; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-top: 0; font-size: 1.25rem; }
+p { color: #bdcfd1; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+label { display: block; margin-top: .75rem; }
+input { width: 100%; box-sizing: border-box; }
+button, input { font: inherit; padding: .4rem .65rem; border-radius: .45rem; border: 1px solid #536f72; }
+button { color: #112022; background: #a5e5d7; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+button.secondary { background: #253338; color: #edf2f2; }
+button[aria-pressed=true] { border-color: #f4c779; }
+a { color: #a5e5d7; }

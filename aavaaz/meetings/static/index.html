@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meeting notes · Aavaaz</title>
+  <link rel="stylesheet" href="/static/meetings.css">
+  <script type="module" src="/static/meetings.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/" id="home">Aavaaz</a>
+      <h1 id="title">Meeting notes</h1>
+      <p id="status" role="status"></p>
+    </header>
+
+    <section id="sign-in" hidden>
+      <a class="button" id="dashboard-login" hidden>Sign in to Aavaaz</a>
+      <p id="link-login">Organizers sign in with a link from <code>aavaaz meetings-sign-in-link</code>.</p>
+    </section>
+
+    <section id="meetings" hidden>
+      <div class="controls">
+        <a class="button" href="/extension.zip">Download browser extension</a>
+        <button type="button" id="pair">Create pairing code</button>
+        <button type="button" id="logout" class="secondary">Sign out</button>
+      </div>
+      <div id="pair-result" hidden>
+        <p>Paste this code into the extension within five minutes.</p>
+        <input id="pair-code" aria-label="Pairing code" readonly>
+        <button type="button" id="copy-code">Copy code</button>
+      </div>
+      <h2>Your meetings</h2>
+      <ul id="meeting-list"></ul>
+      <p id="empty" hidden>Start capture from the extension to create your first meeting.</p>
+    </section>
+
+    <section id="owner" hidden>
+      <div class="controls">
+        <button type="button" id="copy-attendee-link">Copy attendee link</button>
+        <button type="button" id="revoke-attendee-links" class="secondary">Revoke attendee links</button>
+        <a class="button secondary" id="present" target="_blank" rel="noopener">Open presentation view</a>
+        <button type="button" id="retry" hidden>Retry recap</button>
+        <button type="button" id="stop-meeting" hidden>Stop meeting</button>
+        <button type="button" id="delete-meeting" class="secondary" hidden>Delete meeting</button>
+      </div>
+      <p id="feedback" role="status"></p>
+    </section>
+
+    <article id="notes" aria-label="Live notes" hidden></article>
+    <section id="transcript" hidden>
+      <h2>Transcript</h2>
+      <ol id="transcript-lines"></ol>
+    </section>
+  </main>
+</body>
+</html>

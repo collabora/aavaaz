@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Aavaaz Meeting Notes</title>
+  <link rel="stylesheet" href="extension.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <h1>Aavaaz Meeting Notes</h1>
+  <p id="status" role="status">Checking capture…</p>
+  <p id="mute-help" hidden>The notes microphone has its own mute control.</p>
+  <div class="controls">
+    <button id="start" type="button" hidden>Start notes</button>
+    <button id="stop" type="button" hidden>Stop</button>
+    <button id="mute" type="button" class="secondary" aria-pressed="false" hidden>Mute notes mic</button>
+    <button id="open" type="button" class="secondary" hidden>Open notes</button>
+    <button id="meetings" type="button" class="secondary" hidden>Your meetings</button>
+    <button id="settings" type="button" class="secondary">Settings</button>
+  </div>
+</body>
+</html>

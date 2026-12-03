@@ -6,6 +6,8 @@ from pathlib import Path
 
 from faster_whisper import WhisperModel
 
+from aavaaz.cuda import load_cuda_libraries
+
 
 def transcribe_file(
     path: str,
@@ -19,6 +21,7 @@ def transcribe_file(
         print(f"Error: file not found: {path}", file=sys.stderr)
         sys.exit(1)
 
+    load_cuda_libraries()
     whisper = WhisperModel(model, device="auto", compute_type="auto")
 
     segments, info = whisper.transcribe(

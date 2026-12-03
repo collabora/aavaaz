@@ -15,6 +15,9 @@ with enterprise features that compete with Deepgram, ElevenLabs, and AssemblyAI.
 | **Platform** | Webhook delivery, transcript search & tagging (SaaS API), S3 output storage (Lambda), API-key and JWT auth, JWT/SSO (JWKS), GDPR export/erasure, Prometheus metrics |
 | **Deployment** | Docker, Helm charts, Terraform (AWS), **serverless (Lambda)**, **Modal (GPU)**, GPU auto-detection, model caching, SSE streaming |
 
+For shared live summaries, decisions, and action items from a browser call, see
+[Live meeting notes](docs/MEETINGS.md).
+
 ## Quick Start
 
 ### Option 1: Install from PyPI (Recommended)

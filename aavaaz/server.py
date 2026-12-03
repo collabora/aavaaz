@@ -18,6 +18,7 @@ from aavaaz.api.auth import (
     MINIMUM_JWT_SECRET_BYTES,
     websocket_platform_auth,
 )
+from aavaaz.cuda import load_cuda_libraries
 from aavaaz.features.plugins import PluginRegistry
 from aavaaz.plugins import registry as default_registry
 
@@ -283,6 +284,7 @@ class AavaazServer:
         # before the download: a refused secret should not cost a model fetch first
         websocket_auth = self._websocket_auth()
         self._predownload_model()
+        load_cuda_libraries()
         server = TranscriptionServer()
 
         logger.info(
@@ -307,6 +309,7 @@ class AavaazServer:
         is_custom_model = self.model and ("/" in self.model or os.path.exists(self.model))
         server_defaults = {
             "model": self.model,
+            "language": None,
             "word_timestamps": self.word_timestamps,
             "hotwords": self.hotwords,
             "enable_diarization": self.enable_diarization,

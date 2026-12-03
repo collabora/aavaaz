@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Aavaaz Meeting Notes settings</title>
+  <link rel="stylesheet" href="extension.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="options">
+  <h1>Aavaaz Meeting Notes settings</h1>
+  <p>Sign in to the Aavaaz meetings page and create a pairing code.</p>
+  <form id="pairing">
+    <label for="origin">Aavaaz address, where you created the pairing code</label>
+    <input id="origin" type="url" placeholder="https://meetings.example.com" required>
+    <p>This is the Aavaaz site, not the link to your meeting.</p>
+    <label for="code">Pairing code</label>
+    <input id="code" required autocomplete="off">
+    <p><button id="pair" type="submit">Pair with Aavaaz</button></p>
+  </form>
+  <div class="controls">
+    <button id="microphone" type="button" class="secondary">Enable microphone</button>
+    <button id="disconnect" type="button" class="secondary">Disconnect browser</button>
+  </div>
+  <p id="status" role="status"></p>
+</body>
+</html>

@@ -40,11 +40,7 @@ whisper = [
     "requests",
     # PyAV 19 dropped the metadata_errors argument that faster-whisper's decode_audio passes
     "av<19",
-    # CTranslate2 (faster-whisper's backend) loads CUDA via the system
-    # dynamic loader and can't find torch's bundled copies under
-    # site-packages/nvidia/. These wheels install the libraries in a
-    # location CTranslate2 actually searches; without them GPU inference
-    # dies with "Library libcublas.so.12 is not found".
+    # ctranslate2 needs cuda 12 cublas and cudnn 9, load_cuda_libraries loads them from these wheels
     "nvidia-cublas-cu12; sys_platform == 'linux'",
     "nvidia-cudnn-cu12; sys_platform == 'linux'",
     # optional audio noise-reduction preprocessing; code skips gracefully if absent
@@ -97,6 +93,7 @@ include = ["aavaaz*"]
 
 [tool.setuptools.package-data]
 "aavaaz.features.vader" = ["*.txt"]
+"aavaaz.meetings" = ["static/*", "extension/*"]
 
 [tool.ruff]
 target-version = "py312"
