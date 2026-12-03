@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import signal
 import subprocess
 import sys
 from contextlib import asynccontextmanager, suppress
@@ -546,7 +547,7 @@ def print_sign_in_link(organizer, port):
     print(f"{settings.public_url}/#sign-in={code}")
 
 
-BUILT_IN_TRANSCRIBER_MAX_SECONDS = 4 * 3600
+BUILT_IN_TRANSCRIBER_MAX_SECONDS = 12 * 3600
 
 
 def run(host, port, model):
@@ -570,6 +571,8 @@ def run(host, port, model):
                 str(BUILT_IN_TRANSCRIBER_MAX_SECONDS),
             ]
         )
+    # uvicorn raises SIGTERM again after shutdown, and the default handler skips finally
+    signal.signal(signal.SIGTERM, lambda signum, frame: sys.exit())
     try:
         uvicorn.run(create_app(settings), host=host, port=port, ws_max_size=64_000)
     finally:

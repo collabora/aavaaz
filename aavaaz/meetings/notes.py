@@ -64,7 +64,7 @@ class NoteModel:
         if not segments:
             return previous
         headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
-        async with httpx.AsyncClient(timeout=60, headers=headers) as client:
+        async with httpx.AsyncClient(timeout=300, headers=headers) as client:
             for batch in self.batches(segments):
                 payload = {"previous_draft": previous, "new_transcript": batch}
                 response = await client.post(

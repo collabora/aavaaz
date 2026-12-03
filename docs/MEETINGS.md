@@ -109,7 +109,7 @@ The pairing lasts 30 days.
 
 | What | Limit |
 | --- | --- |
-| Capture length | 4 hours with the built-in transcription server. A separate server uses its `--max-connection-time`, 10 minutes by default. |
+| Capture length | 12 hours with the built-in transcription server. A separate server uses its `--max-connection-time`, 10 minutes by default. |
 | Captures at once | 4. A fifth gets "Aavaaz is busy". |
 | Draft notes | Every `AAVAAZ_MEETINGS_REFRESH_SECONDS`, 45 by default. |
 | Sign-in link | One use, 24 hours. The sign-in lasts 8 hours. |
