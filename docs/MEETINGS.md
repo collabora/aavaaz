@@ -65,7 +65,7 @@ export AAVAAZ_MEETINGS_REFRESH_SECONDS=10
 .venv-meetings/bin/aavaaz meetings
 ```
 
-This serves the notes at `http://localhost:8002` and starts a transcription server on `127.0.0.1:9090` with Whisper `small`. Choose another model with `--model`. `tiny` is faster but often mishears words. Ctrl+C stops both. Port 9090 must be free, so stop any `aavaaz serve` you already have running.
+This serves the notes at `http://localhost:8002` and starts a transcription server on `127.0.0.1:9090` with Whisper `small`. Choose another model with `--model`. `tiny` is faster but often mishears words. Whisper guesses the language from the first seconds of each meeting and keeps it, so set `--language en` (or your language code) if your meetings are in one language. Ctrl+C stops both. Port 9090 must be free, so stop any `aavaaz serve` you already have running.
 
 ## 4. Sign in
 
@@ -144,6 +144,7 @@ The operator runs `aavaaz meetings-sign-in-link NAME` on the server, with the sa
 | "The transcription server is not running" | Port 9090 was taken when `aavaaz meetings` started, or the model is still loading. Check the terminal output. |
 | Every button fails on the page | You opened `127.0.0.1` instead of `localhost`, see step 4. |
 | The notes page asks you to sign in | The 8-hour sign-in expired. Print a new link. |
+| The whole transcript is in the wrong language | Whisper guessed it from the first seconds. Start with `--language` and your language code. |
 | Transcript words are wrong | Start with a larger `--model`, such as `small` or `medium`. |
 
 To follow the transcript in a terminal instead of the browser:

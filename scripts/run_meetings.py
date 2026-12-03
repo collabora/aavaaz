@@ -103,7 +103,8 @@ def main():
     parser.add_argument(
         "--organizer", default="local-organizer", help="Name that owns your meetings"
     )
-    organizer = parser.parse_args().organizer
+    parser.add_argument("--language", help="Meeting language code such as en")
+    args = parser.parse_args()
 
     install()
     ollama = start_ollama()
@@ -117,11 +118,14 @@ def main():
         AAVAAZ_MEETINGS_LLM_INPUT_CHARS="12000",
         AAVAAZ_MEETINGS_REFRESH_SECONDS="10",
     )
-    meetings = subprocess.Popen([str(AAVAAZ), "meetings"], cwd=REPOSITORY, env=environment)
+    language = ["--language", args.language] if args.language else []
+    meetings = subprocess.Popen(
+        [str(AAVAAZ), "meetings", *language], cwd=REPOSITORY, env=environment
+    )
     try:
         wait_until_up(f"{MEETINGS_URL}/api/config", meetings, "aavaaz meetings")
         link = subprocess.run(
-            [str(AAVAAZ), "meetings-sign-in-link", organizer],
+            [str(AAVAAZ), "meetings-sign-in-link", args.organizer],
             cwd=REPOSITORY,
             env=environment,
             capture_output=True,

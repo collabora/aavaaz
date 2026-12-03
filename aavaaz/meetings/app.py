@@ -8,7 +8,7 @@ import signal
 import subprocess
 import sys
 from contextlib import asynccontextmanager, suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from uuid import uuid4
@@ -60,6 +60,7 @@ class MeetingSettings:
     dashboard_url: str = ""
     refresh_seconds: float = 45
     input_chars: int = 48_000
+    language: str | None = None
 
     @classmethod
     def from_env(cls, port):
@@ -489,6 +490,7 @@ def create_app(settings: MeetingSettings, *, model=None):
                             "uid": str(uuid4()),
                             "task": "transcribe",
                             "use_vad": True,
+                            "language": settings.language,
                         }
                     )
                 )
@@ -550,8 +552,8 @@ def print_sign_in_link(organizer, port):
 BUILT_IN_TRANSCRIBER_MAX_SECONDS = 12 * 3600
 
 
-def run(host, port, model):
-    settings = settings_from_env(port)
+def run(host, port, model, language):
+    settings = replace(settings_from_env(port), language=language)
     transcription_server = None
     if "AAVAAZ_MEETINGS_TRANSCRIBER_URL" not in os.environ:
         transcription_server = subprocess.Popen(

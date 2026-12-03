@@ -219,6 +219,10 @@ def main():
         default="small",
         help="Whisper model for the built-in transcription server (default: small)",
     )
+    meetings_parser.add_argument(
+        "--language",
+        help="Language code such as en, detected from the first seconds of each meeting if omitted",
+    )
 
     sign_in_link_parser = subparsers.add_parser(
         "meetings-sign-in-link", help="Print a one-time sign-in link for a meeting organizer"
@@ -318,7 +322,7 @@ def main():
             if error.name in {"httpx", "websockets", "websockets.asyncio"}:
                 parser.exit(1, "Install aavaaz[sdk] to start the meeting notes service.\n")
             raise
-        run(args.host, args.port, args.model)
+        run(args.host, args.port, args.model, args.language)
 
     elif args.command == "meetings-sign-in-link":
         from aavaaz.meetings.app import print_sign_in_link

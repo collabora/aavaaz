@@ -105,6 +105,7 @@ def service(tmp_path, monkeypatch):
         database=tmp_path / "meetings.sqlite3",
         dashboard_url="https://dashboard.example",
         refresh_seconds=0.025,
+        language="en",
     )
     return create_app(settings, model=FakeNotes()), upstream
 
@@ -157,7 +158,9 @@ def test_capture_draft_and_final_recap(service):
         ]
         assert recap["owner"] is True
         assert upstream.received[-1] == b"END_OF_AUDIO"
-        assert json.loads(upstream.received[0])["task"] == "transcribe"
+        handshake = json.loads(upstream.received[0])
+        assert handshake["task"] == "transcribe"
+        assert handshake["language"] == "en"
 
 
 def test_attendee_link_access_and_revocation(service):
