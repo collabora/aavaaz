@@ -15,7 +15,6 @@ VENV = REPOSITORY / ".venv-meetings"
 AAVAAZ = VENV / "bin" / "aavaaz"
 OLLAMA_URL = "http://127.0.0.1:11434"
 NOTES_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
-MEETINGS_URL = "http://localhost:8002"
 OLLAMA_LOG = Path(tempfile.gettempdir()) / "aavaaz-ollama.log"
 
 
@@ -104,6 +103,9 @@ def main():
         "--organizer", default="local-organizer", help="Name that owns your meetings"
     )
     parser.add_argument("--language", help="Meeting language code such as en")
+    parser.add_argument(
+        "--host", help="Address to serve other users on, your tailnet IP from tailscale ip -4"
+    )
     args = parser.parse_args()
 
     if not shutil.which("uv"):
@@ -136,13 +138,17 @@ def main():
         AAVAAZ_MEETINGS_LLM_MODEL=NOTES_MODEL,
         AAVAAZ_MEETINGS_LLM_INPUT_CHARS="12000",
         AAVAAZ_MEETINGS_REFRESH_SECONDS="10",
+        AAVAAZ_MEETINGS_PUBLIC_URL=f"http://{args.host or 'localhost'}:8002",
     )
     language = ["--language", args.language] if args.language else []
+    host = ["--host", args.host] if args.host else []
     meetings = subprocess.Popen(
-        [str(AAVAAZ), "meetings", *language], cwd=REPOSITORY, env=environment
+        [str(AAVAAZ), "meetings", *language, *host], cwd=REPOSITORY, env=environment
     )
     try:
-        wait_until_up(f"{MEETINGS_URL}/api/config", meetings, "aavaaz meetings")
+        wait_until_up(
+            f"{environment['AAVAAZ_MEETINGS_PUBLIC_URL']}/api/config", meetings, "aavaaz meetings"
+        )
         link = subprocess.run(
             [str(AAVAAZ), "meetings-sign-in-link", args.organizer],
             cwd=REPOSITORY,

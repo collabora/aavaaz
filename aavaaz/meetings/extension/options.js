@@ -4,8 +4,10 @@ const status = find("status");
 function baseUrl(value) {
   const url = new URL(value);
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
-  if (url.protocol !== "https:" && !(local && url.protocol === "http:")) {
-    throw new Error("Use an HTTPS meetings URL, or local HTTP for testing.");
+  // tailscale and headscale addresses are in 100.64.0.0/10, and wireguard encrypts their traffic
+  const tailnet = /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+$/.test(url.hostname);
+  if (url.protocol !== "https:" && !((local || tailnet) && url.protocol === "http:")) {
+    throw new Error("Use an HTTPS meetings URL, or HTTP on localhost or a tailnet address.");
   }
   if (url.pathname !== "/" || url.search || url.hash || url.username || url.password) {
     throw new Error("Enter only the Aavaaz address, such as https://meetings.example.com, not a meeting link.");

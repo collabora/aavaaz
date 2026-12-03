@@ -204,13 +204,20 @@ element("pair").onclick = action(element("pair"), async () => {
   element("pair-result").hidden = false;
 });
 
-for (const [button, getText] of [
-  ["copy-code", async () => element("pair-code").value],
-  ["copy-attendee-link", async () => (await request(`${meetingApi}/attendee-links`, "POST")).url],
+element("create-attendee-link").onclick = action(element("create-attendee-link"), async () => {
+  element("attendee-link").value = (await request(`${meetingApi}/attendee-links`, "POST")).url;
+  element("attendee-result").hidden = false;
+});
+
+for (const [button, input] of [
+  ["copy-code", "pair-code"],
+  ["copy-attendee-link", "attendee-link"],
 ]) {
   const label = element(button).textContent;
   element(button).onclick = action(element(button), async () => {
-    await navigator.clipboard.writeText(await getText());
+    element(input).select();
+    // navigator.clipboard is missing on plain http pages, execCommand copy works on both
+    if (!document.execCommand("copy")) throw new Error("Copy failed. Select the text and copy it.");
     element(button).textContent = "Copied";
     setTimeout(() => {
       element(button).textContent = label;
@@ -220,6 +227,7 @@ for (const [button, getText] of [
 
 element("revoke-attendee-links").onclick = action(element("revoke-attendee-links"), async () => {
   await request(`${meetingApi}/attendee-links`, "DELETE");
+  element("attendee-result").hidden = true;
   feedback.textContent = "Attendee links revoked. Everyone who opened one has lost access.";
 });
 

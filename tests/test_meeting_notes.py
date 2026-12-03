@@ -368,3 +368,34 @@ def test_extension_failure_becomes_the_end_reason(service):
         meeting = client.get(path).json()
         assert meeting["status"] == "interrupted"
         assert meeting["end_reason"] == "The microphone disconnected. Capture stopped."
+
+
+@pytest.mark.parametrize(
+    ("public_url", "allowed"),
+    [
+        ("http://localhost:8002", True),
+        ("http://100.64.0.110:8002", True),
+        ("http://100.127.255.1:8002", True),
+        ("https://meetings.example", True),
+        ("http://100.128.0.1:8002", False),
+        ("http://192.168.1.5:8002", False),
+        ("http://meetings.example", False),
+    ],
+)
+def test_plain_http_only_on_localhost_and_tailnet_addresses(tmp_path, public_url, allowed):
+    def settings():
+        return MeetingSettings(
+            public_url=public_url,
+            upstream_url="ws://localhost:9090",
+            sign_transcriber_connection=False,
+            llm_url="http://localhost:9999/v1",
+            llm_model="test-model",
+            llm_key="",
+            database=tmp_path / "meetings.sqlite3",
+        )
+
+    if allowed:
+        assert settings().public_url == public_url
+    else:
+        with pytest.raises(ValueError):
+            settings()

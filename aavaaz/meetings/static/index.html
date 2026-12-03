@@ -38,12 +38,16 @@
 
     <section id="owner" hidden>
       <div class="controls">
-        <button type="button" id="copy-attendee-link">Copy attendee link</button>
+        <button type="button" id="create-attendee-link">Create attendee link</button>
         <button type="button" id="revoke-attendee-links" class="secondary">Revoke attendee links</button>
         <a class="button secondary" id="present" target="_blank" rel="noopener">Open presentation view</a>
         <button type="button" id="retry" hidden>Retry recap</button>
         <button type="button" id="stop-meeting" hidden>Stop meeting</button>
         <button type="button" id="delete-meeting" class="secondary" hidden>Delete meeting</button>
+      </div>
+      <div id="attendee-result" hidden>
+        <input id="attendee-link" aria-label="Attendee link" readonly>
+        <button type="button" id="copy-attendee-link">Copy link</button>
       </div>
       <p id="feedback" role="status"></p>
     </section>

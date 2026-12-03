@@ -1,5 +1,6 @@
 import asyncio
 import io
+import ipaddress
 import json
 import logging
 import os
@@ -46,6 +47,8 @@ DEVICE_SECONDS = 30 * 86400
 SIGN_IN_LINK_SECONDS = 86400
 ATTENDEE_LINK_SECONDS = 30 * 86400
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+# tailscale and headscale give devices addresses in this range, and wireguard encrypts their traffic
+TAILNET_ADDRESSES = ipaddress.ip_network("100.64.0.0/10")
 
 
 @dataclass(frozen=True)
@@ -83,7 +86,11 @@ class MeetingSettings:
     def __post_init__(self):
         for origin in filter(None, (self.public_url, self.dashboard_url)):
             url = urlsplit(origin)
-            allow_http = url.scheme == "http" and url.hostname in LOCAL_HOSTS
+            try:
+                tailnet = ipaddress.ip_address(url.hostname) in TAILNET_ADDRESSES
+            except ValueError:
+                tailnet = False
+            allow_http = url.scheme == "http" and (url.hostname in LOCAL_HOSTS or tailnet)
             if (
                 not url.hostname
                 or (url.scheme != "https" and not allow_http)
@@ -92,7 +99,9 @@ class MeetingSettings:
                 or url.fragment
                 or url.username is not None
             ):
-                raise ValueError("Meeting and dashboard URLs must be HTTPS or local HTTP origins")
+                raise ValueError(
+                    "Meeting and dashboard URLs must be HTTPS, or HTTP on localhost or a tailnet IP"
+                )
         if urlsplit(self.upstream_url).scheme not in ("ws", "wss"):
             raise ValueError("The transcription URL must use ws or wss")
         if urlsplit(self.llm_url).scheme not in ("http", "https") or not self.llm_model.strip():

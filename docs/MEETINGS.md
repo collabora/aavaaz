@@ -100,7 +100,7 @@ The pairing lasts 30 days.
 1. Join the meeting in a browser tab. In that tab, select the teal "A" and then **Start notes**. While a capture runs, the button shows a red **REC** badge.
 2. The notes page opens in a new tab. It shows the summary, decisions, action items and open questions, with the transcript below them. Both update every few seconds while people talk.
 3. **Mute notes mic** leaves your microphone out of the notes without muting you in the meeting.
-4. To share the notes, select **Copy attendee link** on the notes page and paste it into the meeting chat. Anyone with the link can read the notes and the transcript for 30 days. **Revoke attendee links** removes access for everyone who used one.
+4. To share the notes, select **Create attendee link** on the notes page, copy the link, and paste it into the meeting chat. Anyone with the link can read the notes and the transcript for 30 days. **Revoke attendee links** removes access for everyone who used one.
 5. To finish, select **Stop** in the extension, or **Stop meeting** on the notes page. The final recap follows within a minute. Closing the meeting tab also stops the capture cleanly.
 
 **Your meetings** on the home page lists every meeting, newest first, with **Stop** while it's live and **Delete** afterwards. **Open notes** in the extension goes back to the current meeting.
@@ -133,6 +133,25 @@ Run `aavaaz meetings` on the server behind a reverse proxy that serves HTTPS wit
 | `AAVAAZ_MEETINGS_DASHBOARD_URL` | Dashboard address, for organizers who sign in through the dashboard instead of a link. Build the dashboard with `NEXT_PUBLIC_MEETINGS_URL` set to the meetings address, and configure token checks as in [OIDC provider setup](KEYCLOAK_SSO.md) or with `AAVAAZ_JWT_SECRET`. |
 
 The operator runs `aavaaz meetings-sign-in-link NAME` on the server, with the same environment, and sends each organizer their link. Organizers pair their extension with the HTTPS address.
+
+## Share it over a tailnet
+
+On a Tailscale or Headscale network, other people can reach the service over plain HTTP at your tailnet IP address, because WireGuard encrypts tailnet traffic. Start it on the address that `tailscale ip -4` prints:
+
+```bash
+python3 scripts/run_meetings.py --host 100.64.0.110
+```
+
+The service then answers only on that address, so open it there on your own machine too and pair your extension with `http://100.64.0.110:8002`. To print a sign-in link for another organizer, in a second terminal:
+
+```bash
+export AAVAAZ_MEETINGS_PUBLIC_URL=http://100.64.0.110:8002
+export AAVAAZ_MEETINGS_LLM_URL=http://127.0.0.1:11434/v1
+export AAVAAZ_MEETINGS_LLM_MODEL=qwen3:4b-instruct-2507-q4_K_M
+.venv-meetings/bin/aavaaz meetings-sign-in-link bob
+```
+
+They download the extension from the meetings page, load it, and pair it with the same address. Their sign-in lasts 8 hours, then they need a new link.
 
 ## Known gaps
 
