@@ -134,6 +134,12 @@ Run `aavaaz meetings` on the server behind a reverse proxy that serves HTTPS wit
 
 The operator runs `aavaaz meetings-sign-in-link NAME` on the server, with the same environment, and sends each organizer their link. Organizers pair their extension with the HTTPS address.
 
+## Known gaps
+
+- The HTTPS reverse proxy setup above is untested.
+- `aavaaz serve` binds its REST and metrics listeners to `0.0.0.0` even when `--host` is set. The fix is merged in [WhisperLive #583](https://github.com/collabora/WhisperLive/pull/583) and reaches Aavaaz with the next whisper-live release and a pin bump in `pyproject.toml`.
+- Pairing has no one-click option. Organizers paste a code from the meetings page into the extension every 30 days.
+
 ## Troubleshooting
 
 | Symptom | Fix |
