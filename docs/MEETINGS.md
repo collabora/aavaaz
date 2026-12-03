@@ -12,7 +12,7 @@ With `uv` and Ollama installed, from the repository root:
 python3 scripts/run_meetings.py
 ```
 
-It installs Aavaaz into `.venv-meetings`, starts Ollama on the discrete GPU unless Ollama is already running, pulls the notes model, warns if the model isn't on the GPU, starts the service, and prints a sign-in link. Ctrl+C stops everything it started. `--organizer NAME` sets who owns the meetings, `local-organizer` by default. Then [load the extension](#5-load-the-extension) and [pair it](#6-pair-the-extension). The steps below do the same by hand.
+It stops with install instructions if `uv` or Ollama is missing, or if Fedora's Ollama lacks `ollama-vulkan`. It installs Aavaaz into `.venv-meetings`, starts Ollama on the discrete GPU unless Ollama is already running, pulls the notes model, warns if the model isn't on the GPU, starts the service, and prints a sign-in link. Ctrl+C stops everything it started. `--organizer NAME` sets who owns the meetings, `local-organizer` by default. Then [load the extension](#5-load-the-extension) and [pair it](#6-pair-the-extension). The steps below do the same by hand.
 
 ## 1. Install
 
@@ -33,7 +33,7 @@ The notes model is any OpenAI-compatible chat-completions endpoint that supports
 ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
-Ollama has to run on the GPU. On the CPU a notes request takes over a minute, which exceeds the 60 second timeout, and the notes page then shows "Notes generation failed". After the first notes request, check:
+Ollama has to run on the GPU. On the CPU a long notes request can exceed the 300 second timeout, and the notes page then shows "Notes generation failed". After the first notes request, check:
 
 ```bash
 ollama ps

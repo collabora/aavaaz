@@ -106,6 +106,25 @@ def main():
     parser.add_argument("--language", help="Meeting language code such as en")
     args = parser.parse_args()
 
+    if not shutil.which("uv"):
+        raise SystemExit(
+            "Install uv first: https://docs.astral.sh/uv/getting-started/installation/"
+        )
+    ollama_path = shutil.which("ollama")
+    if not ollama_path:
+        raise SystemExit("Install Ollama first: https://docs.ollama.com/linux")
+    ollama_from_rpm = shutil.which("rpm") and (
+        subprocess.run(["rpm", "-qf", ollama_path], capture_output=True).returncode == 0
+    )
+    if (
+        ollama_from_rpm
+        and discrete_vulkan_device() is not None
+        and subprocess.run(["rpm", "-q", "ollama-vulkan"], capture_output=True).returncode != 0
+    ):
+        raise SystemExit(
+            "This Ollama package runs only on the CPU. Run: sudo dnf install ollama-vulkan"
+        )
+
     install()
     ollama = start_ollama()
     subprocess.run(["ollama", "pull", NOTES_MODEL], check=True)
