@@ -12,7 +12,9 @@ With `uv` and Ollama installed, from the repository root:
 python3 scripts/run_meetings.py
 ```
 
-It stops with install instructions if `uv` or Ollama is missing, or if Fedora's Ollama lacks `ollama-vulkan`. It installs Aavaaz into `.venv-meetings`, starts Ollama on the discrete GPU unless Ollama is already running, pulls the notes model, warns if the model isn't on the GPU, starts the service, and prints a sign-in link. Ctrl+C stops everything it started. `--organizer NAME` sets who owns the meetings, `local-organizer` by default. Then [load the extension](#5-load-the-extension) and [pair it](#6-pair-the-extension). The steps below do the same by hand.
+It stops with install instructions if `uv` or Ollama is missing, or if Fedora's Ollama lacks `ollama-vulkan`. It installs Aavaaz into `.venv-meetings`, starts Ollama on the discrete GPU unless Ollama is already running, pulls the notes model, warns if the model isn't on the GPU, starts the service, and prints a sign-in link. Ctrl+C stops everything it started. `--organizer NAME` sets who owns the meetings, `local-organizer` by default. `--language en` (or your language code) fixes the transcript language, which Whisper otherwise guesses from the first seconds of each meeting. Then [load the extension](#5-load-the-extension) and [pair it](#6-pair-the-extension). The steps below do the same by hand.
+
+To try it alone, open a YouTube video of someone talking, play it, and [start notes](#7-take-notes) in that tab.
 
 ## 1. Install
 
