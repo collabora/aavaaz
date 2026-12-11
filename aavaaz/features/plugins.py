@@ -22,7 +22,6 @@ Usage:
     segment = registry.apply(segment)
 """
 
-import logging
 from collections.abc import Callable
 
 
@@ -115,12 +114,9 @@ class PluginRegistry:
             key=lambda p: p.priority,
         )
         for plugin in ordered:
-            try:
-                result = plugin.fn(segment)
-                if result is not None:
-                    segment = result
-            except Exception as e:
-                logging.error(f"Plugin '{plugin.name}' failed: {e}")
+            result = plugin.fn(segment)
+            if result is not None:
+                segment = result
         return segment
 
     def clear(self):
