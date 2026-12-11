@@ -51,6 +51,14 @@ LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
 TAILNET_ADDRESSES = ipaddress.ip_network("100.64.0.0/10")
 
 
+def public_url_from_env(port):
+    return os.environ.get("AAVAAZ_MEETINGS_PUBLIC_URL", f"http://localhost:{port}").rstrip("/")
+
+
+def database_from_env():
+    return Path(os.environ.get("AAVAAZ_MEETINGS_DB", "aavaaz-meetings.sqlite3"))
+
+
 @dataclass(frozen=True)
 class MeetingSettings:
     public_url: str
@@ -69,15 +77,13 @@ class MeetingSettings:
     def from_env(cls, port):
         env = os.environ
         return cls(
-            public_url=env.get("AAVAAZ_MEETINGS_PUBLIC_URL", f"http://localhost:{port}").rstrip(
-                "/"
-            ),
+            public_url=public_url_from_env(port),
             upstream_url=env.get("AAVAAZ_MEETINGS_TRANSCRIBER_URL", "ws://127.0.0.1:9090"),
             sign_transcriber_connection=bool(env.get(JWT_SECRET_ENV)),
             llm_url=env["AAVAAZ_MEETINGS_LLM_URL"],
             llm_model=env["AAVAAZ_MEETINGS_LLM_MODEL"],
             llm_key=env.get("AAVAAZ_MEETINGS_LLM_KEY", ""),
-            database=Path(env.get("AAVAAZ_MEETINGS_DB", "aavaaz-meetings.sqlite3")),
+            database=database_from_env(),
             dashboard_url=env.get("AAVAAZ_MEETINGS_DASHBOARD_URL", "").rstrip("/"),
             refresh_seconds=float(env.get("AAVAAZ_MEETINGS_REFRESH_SECONDS", "45")),
             input_chars=int(env.get("AAVAAZ_MEETINGS_LLM_INPUT_CHARS", "48000")),
@@ -543,26 +549,21 @@ def create_app(settings: MeetingSettings, *, model=None):
     return app
 
 
-def settings_from_env(port):
-    try:
-        return MeetingSettings.from_env(port)
-    except KeyError as error:
-        raise SystemExit(f"Set {error.args[0]} to start Aavaaz meeting notes")
-    except ValueError as error:
-        raise SystemExit(str(error))
-
-
 def print_sign_in_link(organizer, port):
-    settings = settings_from_env(port)
-    code = MeetingStore(settings.database).issue("sign-in-link", organizer, SIGN_IN_LINK_SECONDS)
-    print(f"{settings.public_url}/#sign-in={code}")
+    code = MeetingStore(database_from_env()).issue("sign-in-link", organizer, SIGN_IN_LINK_SECONDS)
+    print(f"{public_url_from_env(port)}/#sign-in={code}")
 
 
 BUILT_IN_TRANSCRIBER_MAX_SECONDS = 12 * 3600
 
 
 def run(host, port, model, language):
-    settings = replace(settings_from_env(port), language=language)
+    try:
+        settings = replace(MeetingSettings.from_env(port), language=language)
+    except KeyError as error:
+        raise SystemExit(f"Set {error.args[0]} to start Aavaaz meeting notes")
+    except ValueError as error:
+        raise SystemExit(str(error))
     transcription_server = None
     if "AAVAAZ_MEETINGS_TRANSCRIBER_URL" not in os.environ:
         transcription_server = subprocess.Popen(

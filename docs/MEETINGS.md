@@ -71,7 +71,7 @@ This serves the notes at `http://localhost:8002` and starts a transcription serv
 
 ## 4. Sign in
 
-In a second terminal, in the same directory and with the same `AAVAAZ_MEETINGS_*` exports:
+In a second terminal, in the same directory:
 
 ```bash
 .venv-meetings/bin/aavaaz meetings-sign-in-link alice
@@ -147,10 +147,7 @@ python3 scripts/run_meetings.py --host 100.64.0.110
 The service then answers only on that address, so open it there on your own machine too and pair your extension with `http://100.64.0.110:8002`. To print a sign-in link for another organizer, in a second terminal:
 
 ```bash
-export AAVAAZ_MEETINGS_PUBLIC_URL=http://100.64.0.110:8002
-export AAVAAZ_MEETINGS_LLM_URL=http://127.0.0.1:11434/v1
-export AAVAAZ_MEETINGS_LLM_MODEL=qwen3:4b-instruct-2507-q4_K_M
-.venv-meetings/bin/aavaaz meetings-sign-in-link bob
+AAVAAZ_MEETINGS_PUBLIC_URL=http://100.64.0.110:8002 .venv-meetings/bin/aavaaz meetings-sign-in-link bob
 ```
 
 They download the extension from the meetings page, load it, and pair it with the same address. Their sign-in lasts 8 hours, then they need a new link.

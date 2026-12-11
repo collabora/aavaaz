@@ -197,8 +197,7 @@ def test_printed_sign_in_link_signs_in_once(service, tmp_path, monkeypatch, caps
     app, _ = service
     monkeypatch.setenv("AAVAAZ_MEETINGS_DB", str(tmp_path / "meetings.sqlite3"))
     monkeypatch.setenv("AAVAAZ_MEETINGS_PUBLIC_URL", "http://localhost")
-    monkeypatch.setenv("AAVAAZ_MEETINGS_LLM_URL", "http://localhost:9999/v1")
-    monkeypatch.setenv("AAVAAZ_MEETINGS_LLM_MODEL", "test-model")
+    monkeypatch.delenv("AAVAAZ_MEETINGS_LLM_URL", raising=False)
     meeting_app.print_sign_in_link("organizer", 8002)
     link = capsys.readouterr().out.strip()
     code = parse_qs(urlsplit(link).fragment)["sign-in"][0]
