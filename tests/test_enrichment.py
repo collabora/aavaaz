@@ -8,9 +8,10 @@ from aavaaz.features.enrichment import (
 
 
 def _apply(pipeline, text):
+    segment = {"text": text}
     for fn in pipeline:
-        text = fn(text)
-    return text
+        segment = fn(segment)
+    return segment["text"]
 
 
 def test_features_pii_redacts():
@@ -18,6 +19,18 @@ def test_features_pii_redacts():
     out = _apply(pipeline, "reach me at john@example.com")
     assert "john@example.com" not in out
     assert "[EMAIL_REDACTED]" in out
+
+
+def test_features_pii_drops_words_only_from_redacted_segments():
+    pipeline = build_pipeline({"pii": {"enabled": True}})
+    words = [{"word": " 123-45-6789", "start": 0.0, "end": 1.0, "probability": 0.9}]
+    redacted = {"text": "my number is 123-45-6789", "words": words}
+    clean = {"text": "see you tomorrow", "words": words}
+    for fn in pipeline:
+        redacted = fn(redacted)
+        clean = fn(clean)
+    assert "words" not in redacted
+    assert clean["words"] == words
 
 
 def test_features_profanity_masks():

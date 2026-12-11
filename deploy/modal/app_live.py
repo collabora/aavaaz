@@ -230,7 +230,7 @@ class LiveTranscriber:
 
         def pipeline(segment):
             for fn in fns:
-                segment["text"] = fn(segment["text"])
+                segment = fn(segment)
             return segment
 
         return pipeline

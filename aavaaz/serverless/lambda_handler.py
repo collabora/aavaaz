@@ -97,7 +97,7 @@ def _get_model() -> Any:
 
 def _apply_pipeline(segment: dict, pipeline: list[Any]) -> dict:
     for fn in pipeline:
-        segment["text"] = fn(segment["text"])
+        segment = fn(segment)
     return segment
 
 

@@ -96,6 +96,20 @@ def redact_pii(
     return text
 
 
+def redact_segment(
+    segment: dict,
+    pii_types: set[str] | None = None,
+    custom_patterns: dict | None = None,
+) -> dict:
+    text = redact_pii(segment["text"], pii_types=pii_types, custom_patterns=custom_patterns)
+    if text == segment["text"]:
+        return segment
+    segment["text"] = text
+    # words hold the unredacted text, and one match can span several of them
+    segment.pop("words", None)
+    return segment
+
+
 def get_supported_pii_types() -> list[str]:
     """Return list of supported PII type names."""
     return sorted(ALL_PII_TYPES)

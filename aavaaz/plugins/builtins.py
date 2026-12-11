@@ -19,14 +19,9 @@ registry = PluginRegistry()
 
 def _make_pii_plugin():
     """Create a PII redaction plugin."""
-    from aavaaz.features.pii_redaction import redact_pii
+    from aavaaz.features.pii_redaction import redact_segment
 
-    def pii_plugin(segment):
-        if "text" in segment:
-            segment["text"] = redact_pii(segment["text"])
-        return segment
-
-    return pii_plugin
+    return redact_segment
 
 
 class _ProfanityPlugin:
