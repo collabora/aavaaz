@@ -4,7 +4,7 @@
 
 -r base.txt
 
-whisper-live==0.11.0
+whisper-live @ git+https://github.com/collabora/WhisperLive@cefc09e20d259e3f904f081f22d1720d65df9b42
 # faster-whisper imports requests without declaring it
 requests
 torch

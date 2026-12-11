@@ -53,7 +53,7 @@ image = (
     modal.Image.from_registry(
         "nvidia/cuda:12.4.1-runtime-ubuntu22.04", add_python="3.12"
     )
-    .apt_install("ffmpeg")
+    .apt_install("ffmpeg", "git")
     .pip_install(
         # Match WhisperLive's constraints for the faster-whisper runtime.
         "av<19",
@@ -65,7 +65,7 @@ image = (
         "tokenizers>=0.20.3,<0.23",
         "tqdm",
     )
-    .run_commands("pip install --no-deps 'whisper-live==0.11.0'")
+    .run_commands("pip install --no-deps 'whisper-live @ git+https://github.com/collabora/WhisperLive@cefc09e20d259e3f904f081f22d1720d65df9b42'")
     .run_commands(
         f'python -c "from faster_whisper import WhisperModel; '
         f"WhisperModel('{WHISPER_MODEL}', device='cpu')\""

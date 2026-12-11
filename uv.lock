@@ -8,7 +8,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-11-23T16:04:11.76842677Z"
+exclude-newer = "2026-12-04T16:19:05.681835564Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -97,8 +97,8 @@ requires-dist = [
     { name = "uvicorn", specifier = ">=0.30" },
     { name = "websockets", marker = "extra == 'loadtest'", specifier = ">=13" },
     { name = "websockets", marker = "extra == 'sdk'" },
-    { name = "whisper-live", marker = "extra == 'whisper'", specifier = "==0.11.0" },
-    { name = "whisper-live", marker = "extra == 'whisper-cpu'", specifier = "==0.11.0" },
+    { name = "whisper-live", marker = "extra == 'whisper'", git = "https://github.com/collabora/WhisperLive?rev=cefc09e20d259e3f904f081f22d1720d65df9b42" },
+    { name = "whisper-live", marker = "extra == 'whisper-cpu'", git = "https://github.com/collabora/WhisperLive?rev=cefc09e20d259e3f904f081f22d1720d65df9b42" },
 ]
 provides-extras = ["whisper", "whisper-cpu", "loadtest", "dev", "saas", "sdk"]
 
@@ -2980,7 +2980,7 @@ wheels = [
 [[package]]
 name = "whisper-live"
 version = "0.11.0"
-source = { registry = "https://pypi.org/simple" }
+source = { git = "https://github.com/collabora/WhisperLive?rev=cefc09e20d259e3f904f081f22d1720d65df9b42#cefc09e20d259e3f904f081f22d1720d65df9b42" }
 dependencies = [
     { name = "av" },
     { name = "fastapi" },
@@ -3008,10 +3008,6 @@ dependencies = [
     { name = "uvicorn" },
     { name = "websocket-client" },
     { name = "websockets" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f3/12/4be561734315dcec2c7fd84b211bf72e0ef2df52b20d360db8648fddbf17/whisper_live-0.11.0.tar.gz", hash = "sha256:2a251e3900da540ba53934ec5deaeae6ed741d102a0e736bc51ebb58250ad663", size = 139423, upload-time = "2026-11-30T12:36:26.450Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/24/4c/4e454108c04a393aea09b310fd6e23d4f94a75ddbfbd224df7fb1f96678f/whisper_live-0.11.0-py3-none-any.whl", hash = "sha256:78334aa7b51f54ae2994b8f6d626796670aca05435b19e69d1d18ba403a753ba", size = 148652, upload-time = "2026-11-30T12:36:25.480Z" },
 ]
 
 [[package]]
