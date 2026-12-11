@@ -40,7 +40,7 @@ image = (
     modal.Image.from_registry(
         "nvidia/cuda:12.4.1-runtime-ubuntu22.04", add_python="3.12"
     )
-    .apt_install("ffmpeg")
+    .apt_install("ffmpeg", "git")
     .pip_install(
         # Match WhisperLive's constraints for the faster-whisper runtime.
         "av<19",
@@ -58,7 +58,7 @@ image = (
         f'python -c "from faster_whisper import WhisperModel; '
         f"WhisperModel('{WHISPER_MODEL}', device='cpu')\""
     )
-    .run_commands("pip install --no-deps 'whisper-live==0.11.0'")
+    .run_commands("pip install --no-deps 'whisper-live @ git+https://github.com/collabora/WhisperLive@cefc09e20d259e3f904f081f22d1720d65df9b42'")
     .add_local_dir("../../aavaaz", remote_path="/root/aavaaz_pkg/aavaaz", copy=True)
     .add_local_file(
         "../../pyproject.toml", remote_path="/root/aavaaz_pkg/pyproject.toml", copy=True
