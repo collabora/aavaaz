@@ -18,8 +18,16 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 
+def text_step(transform):
+    def step(segment: dict) -> dict:
+        segment["text"] = transform(segment["text"])
+        return segment
+
+    return step
+
+
 def build_pipeline(features: dict | None = None) -> list[Any]:
-    """Return per-segment text transforms.
+    """Return per-segment transforms.
 
     With no features dict the pipeline is configured from AAVAAZ_* env vars (the
     deployment default). A per-request features dict overrides that env config.
@@ -29,11 +37,11 @@ def build_pipeline(features: dict | None = None) -> list[Any]:
         if os.environ.get("AAVAAZ_ENABLE_FORMAT", "1") == "1":
             from aavaaz.features.formatting import smart_format
 
-            fns.append(smart_format)
+            fns.append(text_step(smart_format))
         if os.environ.get("AAVAAZ_ENABLE_PII", "0") == "1":
-            from aavaaz.features.pii_redaction import redact_pii
+            from aavaaz.features.pii_redaction import redact_segment
 
-            fns.append(redact_pii)
+            fns.append(redact_segment)
         return fns
 
     fns = []
@@ -46,19 +54,19 @@ def build_pipeline(features: dict | None = None) -> list[Any]:
         numbers = bool(fmt.get("numbers", True))
         smart = bool(fmt.get("smart", False))
         fns.append(
-            lambda t: format_transcript(
-                t, capitalize=capitalize, numbers=numbers, smart=smart
+            text_step(
+                lambda t: format_transcript(t, capitalize=capitalize, numbers=numbers, smart=smart)
             )
         )
 
     pii = features.get("pii") or {}
     if pii.get("enabled"):
-        from aavaaz.features.pii_redaction import redact_pii
+        from aavaaz.features.pii_redaction import redact_segment
 
         pii_types = set(pii.get("types") or []) or None
         custom = compile_custom_pii(pii.get("customPatterns") or [])
         fns.append(
-            lambda t: redact_pii(t, pii_types=pii_types, custom_patterns=custom)
+            lambda segment: redact_segment(segment, pii_types=pii_types, custom_patterns=custom)
         )
 
     prof = features.get("profanity") or {}
@@ -67,14 +75,14 @@ def build_pipeline(features: dict | None = None) -> list[Any]:
 
         mode = prof.get("mode", "partial")
         extra = set(prof.get("extraWords") or []) or None
-        fns.append(lambda t: filter_profanity(t, mode=mode, extra_words=extra))
+        fns.append(text_step(lambda t: filter_profanity(t, mode=mode, extra_words=extra)))
 
     intel = features.get("intelligence") or {}
     if intel.get("fillerRemoval"):
         from aavaaz.features.audio_intelligence import remove_filler_words
 
         aggressive = bool(intel.get("fillerAggressive", False))
-        fns.append(lambda t: remove_filler_words(t, aggressive=aggressive))
+        fns.append(text_step(lambda t: remove_filler_words(t, aggressive=aggressive)))
 
     replacement_entries = fmt.get("replacements") or []
     if replacement_entries:
@@ -92,7 +100,7 @@ def build_pipeline(features: dict | None = None) -> list[Any]:
                 if entry.get("regex")
             ],
         )
-        fns.append(lambda t: apply_replacements(t, rules))
+        fns.append(text_step(lambda t: apply_replacements(t, rules)))
 
     return fns
 
@@ -149,8 +157,7 @@ def intelligence_options(features: dict | None) -> dict | None:
 
     intel = features.get("intelligence") or {}
     if not any(
-        intel.get(k)
-        for k in ("sentiment", "topics", "entities", "summarize", "highlights")
+        intel.get(k) for k in ("sentiment", "topics", "entities", "summarize", "highlights")
     ):
         return None
     return {

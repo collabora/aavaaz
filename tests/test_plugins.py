@@ -25,6 +25,17 @@ def test_pii_plugin_redacts_ssn():
     assert "[SSN_REDACTED]" in result["text"]
 
 
+def test_pii_plugin_drops_words_of_redacted_segment():
+    plugin = _make_pii_plugin()
+    segment = {
+        "text": "My SSN is 123 45 6789",
+        "words": [{"word": " 123"}, {"word": " 45"}, {"word": " 6789"}],
+    }
+    result = plugin(segment)
+    assert "6789" not in result["text"]
+    assert "words" not in result
+
+
 def test_profanity_plugin_masks():
     plugin = _make_profanity_plugin()
     segment = {"text": "What the fuck is this", "start": 0, "end": 1}

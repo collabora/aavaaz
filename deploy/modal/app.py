@@ -377,6 +377,6 @@ def _segments_to_entries(segments, pipeline: list) -> list[dict]:
                 for w in seg.words
             ]
         for fn in pipeline:
-            entry["text"] = fn(entry["text"])
+            entry = fn(entry)
         entries.append(entry)
     return entries
