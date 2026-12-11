@@ -22,7 +22,6 @@ Usage:
     segment = registry.apply(segment)
 """
 
-import logging
 from collections.abc import Callable
 
 
@@ -115,14 +114,7 @@ class PluginRegistry:
             key=lambda p: p.priority,
         )
         for plugin in ordered:
-            try:
-                result = plugin.fn(segment)
-            except Exception as error:
-                # whisper-live 0.11.0 sends the unprocessed segment when its post-processor raises
-                logging.error(f"Plugin '{plugin.name}' failed, segment text dropped: {error}")
-                segment["text"] = ""
-                segment.pop("words", None)
-                return segment
+            result = plugin.fn(segment)
             if result is not None:
                 segment = result
         return segment
