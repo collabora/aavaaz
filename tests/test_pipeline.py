@@ -4,8 +4,6 @@ Tests for post-processing pipeline integration (Test Matrix §5.10-5.11).
 Tests the pipeline ordering: format → PII → profanity, and edge cases.
 """
 
-import pytest
-
 from aavaaz.features.formatting import format_transcript
 from aavaaz.features.pii_redaction import redact_pii
 from aavaaz.features.plugins import PluginRegistry
@@ -131,6 +129,6 @@ class TestPipelineEdgeCases:
 
         reg.add("crash", crash_plugin, priority=1)
 
-        # whisper_live drops the segment when this raises, so unredacted text is never sent
-        with pytest.raises(ValueError):
-            reg.apply({"text": "My SSN is 123-45-6789"})
+        result = reg.apply({"text": "My SSN is 123-45-6789", "words": [{"word": " 123-45-6789"}]})
+        assert result["text"] == ""
+        assert "words" not in result
